@@ -25,31 +25,7 @@ wudong-group3/
 ## 快速启动
 ### doker一键启动
 或者
-### 1. 后端服务
-```bash
-cd backend-homestay
-npm install
-# 确保 MySQL 和 Redis 已启动
-mysql -u root -p < sql/init.sql
-npm run dev
-```
-
-### 2. PC游客Web端
-```bash
-cd web-customer-homestay
-npm install
-npm run dev
-```
-
-### 3. 管理后台
-```bash
-cd admin-homestay
-npm install
-npm run dev
-```
-
-### 4. 微信小程序
-使用微信开发者工具打开 `miniprogram-homestay/` 目录
+### 终端命令行启动
 
 ## API接口文档
 
@@ -61,14 +37,6 @@ npm run dev
 - 管理员接口: `/api/lodging/admin/*`
 - 内部回调: `/api/lodging/internal/*`
 
-## 数据库核心表
-homestay, room-type, room-calendar, homestay-image, homestay-facility, homestay-collect, homestay-review, homestay-checkin-rule
-
-## 统一视觉规范
-- 主色: 苗银蓝 `#1F5FA8`
-- 辅色: 苗绣橙 `#E85D2F`
-- 栅格: 8px 基准
-- 卡片圆角: 12px
 
 ## 交付物清单
 - [x] 后端完整API（含Swagger文档）
