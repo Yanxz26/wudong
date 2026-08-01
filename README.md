@@ -27,10 +27,6 @@ wudong-group3/
 或者
 ### 终端命令行启动
 
-## API接口文档
-
-启动后端后访问: `http://localhost:3000/swagger-ui`
-
 ### 核心接口前缀
 - 游客接口: `/api/lodging/*`
 - 商家接口: `/api/lodging/merchant/*`
