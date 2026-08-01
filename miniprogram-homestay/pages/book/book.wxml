@@ -1,0 +1,32 @@
+<view class="page-book">
+  <view wx:if="{{step === 2 && result}}" class="success">
+    <view class="success-icon">✅</view>
+    <view class="success-title">预订成功!</view>
+    <view class="success-sn">订单号: {{result.orderSn}}</view>
+    <view class="success-price">¥{{result.totalPrice}}</view>
+    <view class="success-btns">
+      <view class="btn-go" bindtap="onGoOrders">查看订单</view>
+      <view class="btn-go primary" bindtap="onGoHome">继续浏览</view>
+    </view>
+  </view>
+  <view wx:else>
+    <view class="steps">
+      <text class="step {{step >= 0 ? 'on' : ''}}">日期</text><text class="step-line">→</text>
+      <text class="step {{step >= 1 ? 'on' : ''}}">信息</text><text class="step-line">→</text>
+      <text class="step {{step >= 2 ? 'on' : ''}}">完成</text>
+    </view>
+    <view wx:if="{{step === 0}}" class="form">
+      <view class="form-item"><text class="label">入住日期</text><picker mode="date" bindchange="onCheckInChange"><view class="picker">{{checkIn || '请选择'}}</view></picker></view>
+      <view class="form-item"><text class="label">离店日期</text><picker mode="date" bindchange="onCheckOutChange"><view class="picker">{{checkOut || '请选择'}}</view></picker></view>
+      <view class="form-item"><text class="label">人数</text><input class="input" type="number" value="{{guestCount}}"/></view>
+      <view class="btn-submit" bindtap="onPreview">查看价格</view>
+      <view wx:if="{{preview && preview.available}}" class="preview"><text>{{preview.nights}}晚 · <text class="price">¥{{preview.totalPrice}}</text></text></view>
+    </view>
+    <view wx:if="{{step === 1}}" class="form">
+      <view class="preview"><text>{{checkIn}} ~ {{checkOut}} · {{preview.nights}}晚 · <text class="price">¥{{preview.totalPrice}}</text></text></view>
+      <view class="form-item"><text class="label">入住人</text><input class="input" placeholder="姓名" value="{{guestName}}" bindinput="onNameInput"/></view>
+      <view class="form-item"><text class="label">手机号</text><input class="input" type="number" placeholder="手机号" value="{{guestPhone}}" bindinput="onPhoneInput"/></view>
+      <view class="actions"><view class="btn-back" bindtap="onPreview">返回</view><view class="btn-submit" bindtap="onSubmit">提交预订</view></view>
+    </view>
+  </view>
+</view>

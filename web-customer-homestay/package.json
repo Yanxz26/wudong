@@ -1,0 +1,37 @@
+{
+  "name": "web-customer-homestay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "乌东文旅住模块 - PC游客Web端",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src/ --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-router-dom": "^6.22.0",
+    "antd": "^5.14.0",
+    "@ant-design/icons": "^5.2.6",
+    "zustand": "^4.5.0",
+    "axios": "^1.6.7",
+    "dayjs": "^1.11.10",
+    "classnames": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/node": "^20.14.2",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0",
+    "less": "^4.2.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "eslint-plugin-react-hooks": "^4.6.0"
+  }
+}

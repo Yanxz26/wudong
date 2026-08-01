@@ -1,0 +1,100 @@
+/* 乌东文旅 - 管理后台全局样式 */
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f0f2f5;
+}
+
+/* 页面标题 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* 统计卡片 */
+.stat-card {
+  transition: all 0.3s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+}
+
+/* 操作按钮组 */
+.table-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 美化滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 95, 168, 0.3);
+  border-radius: 3px;
+  &:hover { background: rgba(31, 95, 168, 0.5); }
+}
+
+/* 表格优化 */
+.ant-table-wrapper {
+  .ant-table-thead > tr > th {
+    font-weight: 600;
+    font-size: 13px;
+    color: #4a5568;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+  }
+  .ant-table-tbody > tr {
+    transition: all 0.2s;
+    &:hover > td { background: #f7fafc !important; }
+  }
+}
+
+/* 统计卡片顶栏 */
+.stats-top-card {
+  border-top: 3px solid #1F5FA8;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+}
+
+/* 下拉菜单 */
+.ant-dropdown-menu {
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  padding: 4px;
+}
+
+/* Modal */
+.ant-modal-content {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ant-modal-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 18px 24px;
+}
+
+/* 空状态 */
+.ant-empty-img-simple { opacity: 0.4; }
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

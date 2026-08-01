@@ -1,0 +1,15 @@
+.page-orders{padding:24rpx;}
+.tabs{display:flex;gap:16rpx;margin-bottom:24rpx;}
+.tab{padding:10rpx 24rpx;border-radius:20rpx;font-size:24rpx;background:#fff;color:#666;}
+.tab.on{background:#1F5FA8;color:#fff;}
+.card{background:#fff;border-radius:12rpx;padding:20rpx;margin-bottom:16rpx;box-shadow:0 2rpx 8rpx rgba(0,0,0,0.04);}
+.card-head{display:flex;justify-content:space-between;margin-bottom:12rpx;}
+.sn{font-size:22rpx;color:#8c8c8c;font-family:monospace;}
+.status{font-size:24rpx;}.status.pending{color:#fa8c16;}.status.paid{color:#1890ff;}.status.completed{color:#52c41a;}
+.card-body{font-size:26rpx;color:#595959;margin-bottom:12rpx;}
+.card-foot{display:flex;justify-content:space-between;align-items:center;}
+.price{font-size:32rpx;color:#E85D2F;font-weight:700;}
+.link{font-size:24rpx;color:#1F5FA8;}
+.empty{display:flex;flex-direction:column;align-items:center;padding:100rpx 0;color:#8c8c8c;}
+.empty-icon{font-size:64rpx;margin-bottom:16rpx;}
+.sub{font-size:24rpx;margin-top:8rpx;}

@@ -1,0 +1,13 @@
+.page-collect{padding:24rpx;}
+.card{background:#fff;border-radius:16rpx;overflow:hidden;margin-bottom:20rpx;box-shadow:0 4rpx 16rpx rgba(0,0,0,0.05);}
+.card-img{width:100%;height:300rpx;}
+.card-info{padding:20rpx;}
+.card-name{font-size:32rpx;font-weight:600;margin-bottom:8rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.card-addr{font-size:24rpx;color:#8c8c8c;margin-bottom:14rpx;}
+.card-foot{display:flex;justify-content:space-between;align-items:center;}
+.price{font-size:36rpx;color:#E85D2F;font-weight:700;}
+.unit{font-size:22rpx;color:#8c8c8c;margin-left:4rpx;}
+.btn-remove{font-size:22rpx;color:#E85D2F;padding:6rpx 16rpx;background:#fff5f5;border-radius:20rpx;}
+.empty{display:flex;flex-direction:column;align-items:center;padding:100rpx 0;color:#8c8c8c;}
+.empty-icon{font-size:64rpx;margin-bottom:16rpx;}
+.sub{font-size:24rpx;margin-top:8rpx;}

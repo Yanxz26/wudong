@@ -1,0 +1,43 @@
+<view class="page-mine">
+  <!-- 用户头部 -->
+  <view class="header">
+    <view class="avatar">🧑</view>
+    <view class="header-info">
+      <view class="nickname">{{userInfo.nickName || '游客'}}</view>
+      <view class="subtitle">乌东文旅 · 住宿预订</view>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stats">
+    <view class="stat-item" bindtap="onTapOrders">
+      <view class="stat-num">{{orderCount}}</view>
+      <view class="stat-label">我的订单</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="onTapCollect">
+      <view class="stat-num">{{collectCount}}</view>
+      <view class="stat-label">我的收藏</view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="menu">
+    <view class="menu-item" bindtap="onTapOrders">
+      <view class="menu-left"><text class="menu-icon">📋</text><text>我的订单</text></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onTapCollect">
+      <view class="menu-left"><text class="menu-icon">❤️</text><text>我的收藏</text></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onTapContact">
+      <view class="menu-left"><text class="menu-icon">📞</text><text>联系我们</text></view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onTapAbout">
+      <view class="menu-left"><text class="menu-icon">ℹ️</text><text>关于我们</text></view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

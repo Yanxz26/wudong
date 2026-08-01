@@ -1,0 +1,16 @@
+<view class="page-collect">
+  <view wx:if="{{list.length > 0}}">
+    <view class="card" wx:for="{{list}}" wx:key="id" bindtap="onCard" data-id="{{item.id}}">
+      <image class="card-img" src="{{item.coverImage}}" mode="aspectFill" lazy-load/>
+      <view class="card-info">
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-addr">{{item.city}} {{item.village}}</view>
+        <view class="card-foot">
+          <view><text class="price">¥{{item.minPrice}}</text><text class="unit">/晚起</text></view>
+          <view class="btn-remove" catchtap="onRemove" data-id="{{item.id}}">取消收藏</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty"><text class="empty-icon">💝</text><text>还没有收藏</text><text class="sub">浏览民宿列表，点击收藏</text></view>
+</view>

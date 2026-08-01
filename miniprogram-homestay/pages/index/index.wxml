@@ -1,0 +1,44 @@
+<view class="page">
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索民宿、村寨..." value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search"/>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 城市筛选 -->
+  <scroll-view class="filter-row" scroll-x>
+    <view class="filter-tag {{city === '' ? 'on' : ''}}" bindtap="onCityTap" data-value="">全部</view>
+    <view class="filter-tag {{city === item ? 'on' : ''}}" wx:for="{{cities}}" wx:key="*this" bindtap="onCityTap" data-value="{{item}}">{{item}}</view>
+  </scroll-view>
+
+  <!-- 排序 -->
+  <view class="toolbar">
+    <view class="sort-group">
+      <text class="sort-item {{sort === 'default' ? 'on' : ''}}" bindtap="onSortTap" data-value="default">默认</text>
+      <text class="sort-item {{sort === 'price_asc' ? 'on' : ''}}" bindtap="onSortTap" data-value="price_asc">价格↑</text>
+      <text class="sort-item {{sort === 'price_desc' ? 'on' : ''}}" bindtap="onSortTap" data-value="price_desc">价格↓</text>
+      <text class="sort-item {{sort === 'rating_desc' ? 'on' : ''}}" bindtap="onSortTap" data-value="rating_desc">评分</text>
+    </view>
+    <text class="count-text">共{{total}}家</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <image class="card-img" src="{{item.coverImage}}" mode="aspectFill" lazy-load/>
+    <view class="card-info">
+      <view class="card-name">{{item.name}}</view>
+      <view class="card-addr">{{item.city}} · {{item.village || item.district}}</view>
+      <view class="card-foot">
+        <view class="card-price"><text class="price">¥{{item.minPrice || '?'}}</text><text class="unit">/晚起</text></view>
+        <view class="card-star">⭐{{item.avgRating}}<text class="rev">({{item.reviewCount}})</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="loading" wx:elif="{{!hasMore && list.length > 0}}">— 没有了 —</view>
+  <view class="empty" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">🏠</text>
+    <text>暂无民宿</text>
+  </view>
+</view>

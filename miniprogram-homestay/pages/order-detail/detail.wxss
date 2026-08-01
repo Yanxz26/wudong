@@ -1,0 +1,8 @@
+.page{padding:24rpx;}
+.card{background:#fff;border-radius:16rpx;padding:24rpx;}
+.row{display:flex;justify-content:space-between;padding:16rpx 0;border-bottom:1rpx solid #f5f5f5;}
+.label{font-size:28rpx;color:#8c8c8c;}
+.value{font-size:28rpx;color:#333;text-align:right;}
+.sn{font-family:monospace;font-size:24rpx;}
+.price{color:#E85D2F;font-weight:700;font-size:36rpx;}
+.empty{display:flex;justify-content:center;padding:100rpx 0;color:#8c8c8c;}

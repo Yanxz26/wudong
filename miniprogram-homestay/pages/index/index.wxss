@@ -1,0 +1,29 @@
+.page { padding: 20rpx 24rpx; }
+
+.search-bar { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
+.search-input { flex: 1; height: 72rpx; background: #fff; border-radius: 36rpx; padding: 0 28rpx; font-size: 28rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05); }
+.search-btn { width: 120rpx; height: 72rpx; line-height: 72rpx; text-align: center; background: linear-gradient(135deg, #1F5FA8, #3A7BC8); color: #fff; border-radius: 36rpx; font-size: 26rpx; }
+
+.filter-row { white-space: nowrap; margin-bottom: 16rpx; }
+.filter-tag { display: inline-block; padding: 8rpx 24rpx; margin-right: 12rpx; border-radius: 20rpx; font-size: 24rpx; background: #fff; color: #666; border: 1rpx solid #eee; }
+.filter-tag.on { background: #1F5FA8; color: #fff; border-color: #1F5FA8; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.sort-item { font-size: 24rpx; color: #666; margin-right: 24rpx; padding: 4rpx 0; }
+.sort-item.on { color: #1F5FA8; font-weight: 600; border-bottom: 3rpx solid #1F5FA8; }
+.count-text { font-size: 24rpx; color: #8c8c8c; }
+
+.card { background: #fff; border-radius: 16rpx; overflow: hidden; margin-bottom: 20rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05); }
+.card-img { width: 100%; height: 340rpx; }
+.card-info { padding: 20rpx; }
+.card-name { font-size: 32rpx; font-weight: 600; margin-bottom: 8rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-addr { font-size: 24rpx; color: #8c8c8c; margin-bottom: 14rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 36rpx; color: #E85D2F; font-weight: 700; }
+.unit { font-size: 22rpx; color: #8c8c8c; margin-left: 4rpx; }
+.card-star { font-size: 24rpx; color: #666; }
+.rev { color: #bbb; margin-left: 4rpx; }
+
+.loading { text-align: center; padding: 24rpx; color: #bfbfbf; font-size: 24rpx; }
+.empty { display: flex; flex-direction: column; align-items: center; padding: 80rpx 0; color: #8c8c8c; }
+.empty-icon { font-size: 64rpx; margin-bottom: 16rpx; }

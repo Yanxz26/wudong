@@ -1,0 +1,37 @@
+<view wx:if="{{!loading && detail}}" class="page-detail">
+  <image class="cover" src="{{detail.coverImage}}" mode="aspectFill" bindtap="onPreview"/>
+  <view class="body">
+    <view class="title">{{detail.name}}</view>
+    <view class="addr">{{detail.city}} {{detail.village}} {{detail.address}}</view>
+    <view class="score">⭐ {{detail.avgRating}} ({{detail.reviewCount}}条评价)</view>
+    <view class="actions">
+      <view class="btn-collect {{collected ? 'on' : ''}}" bindtap="onCollect">{{collected ? '已收藏' : '收藏'}}</view>
+      <view class="btn-book" bindtap="onBook">立即预订</view>
+    </view>
+    <view class="tabs">
+      <view class="tab {{tab === 0 ? 'on' : ''}}" bindtap="onTab" data-tab="0">房型</view>
+      <view class="tab {{tab === 1 ? 'on' : ''}}" bindtap="onTab" data-tab="1">评价({{detail.reviewCount}})</view>
+      <view class="tab {{tab === 2 ? 'on' : ''}}" bindtap="onTab" data-tab="2">详情</view>
+    </view>
+    <view wx:if="{{tab === 0}}">
+      <view class="room" wx:for="{{detail.roomTypes}}" wx:key="id">
+        <view class="room-left"><view class="room-name">{{item.name}}</view><view class="room-meta">{{item.bedType}} {{item.maxGuests}}人 {{item.roomCount}}间</view></view>
+        <view class="room-right"><view class="room-price"><text class="price">¥{{item.basePrice}}</text>/晚</view><view class="room-btn" bindtap="onBookRoom" data-rid="{{item.id}}">预订</view></view>
+      </view>
+    </view>
+    <view wx:if="{{tab === 1}}">
+      <view class="review" wx:for="{{reviews}}" wx:key="id">
+        <view class="rev-head"><text class="rev-user">用户#{{item.userId}}</text><text class="rev-date">{{item.createdAt}}</text></view>
+        <view class="rev-star">⭐{{item.rating}}</view><view class="rev-text">{{item.content}}</view>
+        <view class="rev-reply" wx:if="{{item.merchantReply}}"><text class="rev-reply-tag">回复</text>{{item.merchantReply}}</view>
+      </view>
+    </view>
+    <view wx:if="{{tab === 2}}">
+      <view class="section-title">民宿介绍</view><view class="desc">{{detail.description}}</view>
+      <view class="section-title">设施</view>
+      <view class="tags"><text class="tag" wx:for="{{detail.facilities}}" wx:key="id">{{item.name}}</text></view>
+      <block wx:if="{{detail.checkinRule}}"><view class="section-title">入住须知</view><view class="rule">入住: {{detail.checkinRule.checkInTime}} 退房: {{detail.checkinRule.checkOutTime}}</view></block>
+    </view>
+  </view>
+</view>
+<view wx:else class="empty"><text>加载中...</text></view>

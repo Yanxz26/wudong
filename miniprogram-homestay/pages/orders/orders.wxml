@@ -1,0 +1,16 @@
+<view class="page-orders">
+  <view class="tabs">
+    <view class="tab {{tab === 'all' ? 'on' : ''}}" bindtap="onTab" data-key="all">全部</view>
+    <view class="tab {{tab === 'pending' ? 'on' : ''}}" bindtap="onTab" data-key="pending">待支付</view>
+    <view class="tab {{tab === 'paid' ? 'on' : ''}}" bindtap="onTab" data-key="paid">已支付</view>
+    <view class="tab {{tab === 'completed' ? 'on' : ''}}" bindtap="onTab" data-key="completed">已完成</view>
+  </view>
+  <view wx:if="{{orders.length > 0}}">
+    <view class="card" wx:for="{{orders}}" wx:key="orderSn" wx:if="{{tab === 'all' || item.status === tab}}" bindtap="onDetail" data-index="{{index}}">
+      <view class="card-head"><text class="sn">{{item.orderSn}}</text><text class="status {{item.status}}">{{item.status === 'pending' ? '待支付' : (item.status === 'paid' ? '已支付' : '已完成')}}</text></view>
+      <view class="card-body"><text>{{item.checkIn}} ~ {{item.checkOut}}</text></view>
+      <view class="card-foot"><text class="price">¥{{item.totalPrice || item.totalAmount}}</text><text class="link">详情 ›</text></view>
+    </view>
+  </view>
+  <view wx:else class="empty"><text class="empty-icon">📋</text><text>暂无订单</text><text class="sub">预订民宿后订单将显示在这里</text></view>
+</view>

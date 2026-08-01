@@ -1,0 +1,11 @@
+{
+  "name": "miniprogram-homestay",
+  "version": "1.0.0",
+  "description": "乌东文旅住模块 - 微信小程序",
+  "dependencies": {
+    "@vant/weapp": "^1.10.18"
+  },
+  "devDependencies": {
+    "@types/wechat-miniprogram": "^3.4.10"
+  }
+}
