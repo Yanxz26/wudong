@@ -77,3 +77,13 @@ homestay, room-type, room-calendar, homestay-image, homestay-facility, homestay-
 - [x] 管理后台商家+管理员双角色
 - [x] Redis缓存+分布式锁
 - [x] CI/CD Docker部署配置
+docker一键启动
+![alt text](image-5.png)
+web端
+![alt text](image.png)
+![alt text](image-1.png)
+后台管理
+![alt text](image-2.png)
+微信小程序
+![alt text](image-3.png)
+![alt text](image-4.png)
