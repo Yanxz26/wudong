@@ -23,7 +23,7 @@ wudong-group3/
 | 管理后台 | React18 + Vite + Ant Design Pro | 5174 |
 
 ## 快速启动
-### doker一键启动
+### Docker一键启动
 或者
 ### 终端命令行启动
 
@@ -41,7 +41,7 @@ wudong-group3/
 - [x] PC Web端4个页面组
 - [x] 管理后台商家+管理员双角色
 - [x] Redis缓存+分布式锁
-- [x] CI/CD Docker部署配置
+- [x] Docker Compose容器化部署
 
 
 ## docker一键启动
