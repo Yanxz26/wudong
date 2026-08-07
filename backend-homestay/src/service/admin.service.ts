@@ -3,11 +3,15 @@ import { InjectEntityModel } from '@midwayjs/typeorm';
 import { Repository } from 'typeorm';
 import { AdminEntity } from '../entity/admin.entity';
 import * as bcrypt from 'bcryptjs';
+import { LockService } from './lock.service';
 
 @Provide()
 export class AdminService {
   @InjectEntityModel(AdminEntity)
   adminRepo: Repository<AdminEntity>;
+
+  @Inject()
+  lockService: LockService;
 
   /**
    * 管理员列表
@@ -31,7 +35,7 @@ export class AdminService {
   }
 
   /**
-   * 新增管理员
+   * 新增管理员（分布式锁防并发重复创建）
    */
   async create(data: {
     username: string;
@@ -40,24 +44,34 @@ export class AdminService {
     realName?: string;
     phone?: string;
   }) {
-    // 检查用户名唯一
-    const exist = await this.adminRepo.findOne({ where: { username: data.username, isDeleted: 0 } });
-    if (exist) throw new Error('用户名已存在');
+    const lockKey = `admin:create:${data.username}`;
+    const lockHandle = await this.lockService.acquire(lockKey, 10000);
+    if (!lockHandle) {
+      throw new Error('操作太频繁，请稍后重试');
+    }
 
-    const salt = bcrypt.genSaltSync(10);
-    const hashed = bcrypt.hashSync(data.password, salt);
+    try {
+      // 锁内双检用户名唯一
+      const exist = await this.adminRepo.findOne({ where: { username: data.username, isDeleted: 0 } });
+      if (exist) throw new Error('用户名已存在');
 
-    const entity = this.adminRepo.create({
-      username: data.username,
-      password: hashed,
-      role: data.role || 'auditor',
-      realName: data.realName || '',
-      phone: data.phone || '',
-      status: 1,
-    });
-    await this.adminRepo.save(entity);
-    const { password, ...safe } = entity;
-    return safe;
+      const salt = bcrypt.genSaltSync(10);
+      const hashed = bcrypt.hashSync(data.password, salt);
+
+      const entity = this.adminRepo.create({
+        username: data.username,
+        password: hashed,
+        role: data.role || 'auditor',
+        realName: data.realName || '',
+        phone: data.phone || '',
+        status: 1,
+      });
+      await this.adminRepo.save(entity);
+      const { password, ...safe } = entity;
+      return safe;
+    } finally {
+      await this.lockService.release(lockHandle);
+    }
   }
 
   /**

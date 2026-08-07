@@ -68,8 +68,9 @@ export class BookService {
     const { userId, roomTypeId, homestayId, checkIn, checkOut, guestCount, guestInfo, remark } = params;
     const lockKey = `booking:${roomTypeId}:${checkIn}:${checkOut}`;
 
-    // 1. 获取分布式锁（防止超售）
-    const lockHandle = await this.lockService.acquire(lockKey, 30000);
+    // 1. 获取分布式锁（Redis + Lua 脚本，防止跨实例超售）
+    //    使用看门狗自动续期，防止业务耗时超过锁 TTL 导致锁提前释放
+    const lockHandle = await this.lockService.acquireWithWatchdog(lockKey, 30000);
     if (!lockHandle) {
       throw new Error('预订太火爆了，请稍后重试');
     }

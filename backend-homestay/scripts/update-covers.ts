@@ -3,7 +3,13 @@
  */
 import mysql from 'mysql2/promise';
 
-const DB = { host:'127.0.0.1', port:3306, user:'root', password:'123456', database:'wudong_lodging' };
+const DB = {
+  host: process.env.MYSQL_HOST || '127.0.0.1',
+  port: parseInt(process.env.MYSQL_PORT || '3306'),
+  user: process.env.MYSQL_USER || 'root',
+  password: process.env.MYSQL_PASSWORD || '',
+  database: process.env.MYSQL_DATABASE || 'wudong_lodging',
+};
 
 // 33家民宿唯一封面图（贵州苗寨/侗寨/山水主题）
 const COVERS: [number, string][] = [

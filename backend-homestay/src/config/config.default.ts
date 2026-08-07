@@ -16,7 +16,7 @@ export default {
 
   // JWT 鉴权配置
   jwt: {
-    secret: process.env.JWT_SECRET || 'wudong-lodging-jwt-secret-2024',
+    secret: process.env.JWT_SECRET || 'dev-jwt-secret-do-not-use-in-production',
     expiresIn: '7d',
     refreshExpiresIn: '30d',
   },
@@ -46,7 +46,7 @@ export default {
         host: process.env.MYSQL_HOST || '127.0.0.1',
         port: parseInt(process.env.MYSQL_PORT || '3306'),
         username: process.env.MYSQL_USER || 'root',
-        password: process.env.MYSQL_PASSWORD || '123456',
+        password: process.env.MYSQL_PASSWORD || '',
         database: process.env.MYSQL_DATABASE || 'wudong_lodging',
         charset: 'utf8mb4',
         timezone: '+08:00',
@@ -105,5 +105,5 @@ export default {
     },
   },
   // 内部服务间调用 API Key
-  internalApiKey: process.env.INTERNAL_API_KEY || 'wudong-internal-key-2024',
+  internalApiKey: process.env.INTERNAL_API_KEY || 'dev-internal-key-do-not-use-in-production',
 } as MidwayConfig;

@@ -1,7 +1,8 @@
-import { Provide } from '@midwayjs/core';
+import { Provide, Inject } from '@midwayjs/core';
 import { InjectEntityModel } from '@midwayjs/typeorm';
 import { Repository } from 'typeorm';
 import { HomestayCollectEntity } from '../entity/homestay-collect.entity';
+import { LockService } from './lock.service';
 
 /**
  * 民宿收藏服务
@@ -11,24 +12,37 @@ export class CollectService {
   @InjectEntityModel(HomestayCollectEntity)
   collectRepo: Repository<HomestayCollectEntity>;
 
+  @Inject()
+  lockService: LockService;
+
   /**
-   * 用户收藏民宿
+   * 用户收藏民宿（分布式锁防并发重复）
    */
   async collect(userId: number, homestayId: number) {
-    // 查找包括软删除的记录（处理取消收藏后再收藏的情况）
-    const existing = await this.collectRepo.findOne({
-      where: { userId, homestayId },
-    });
-
-    if (existing) {
-      if (existing.isDeleted === 0) return existing; // 已收藏，幂等
-      // 之前取消过收藏，恢复
-      existing.isDeleted = 0;
-      return this.collectRepo.save(existing);
+    const lockKey = `collect:${userId}:${homestayId}`;
+    const lockHandle = await this.lockService.acquire(lockKey, 5000);
+    if (!lockHandle) {
+      throw new Error('操作太频繁，请稍后重试');
     }
 
-    const collect = this.collectRepo.create({ userId, homestayId });
-    return this.collectRepo.save(collect);
+    try {
+      // 查找包括软删除的记录（处理取消收藏后再收藏的情况）
+      const existing = await this.collectRepo.findOne({
+        where: { userId, homestayId },
+      });
+
+      if (existing) {
+        if (existing.isDeleted === 0) return existing; // 已收藏，幂等
+        // 之前取消过收藏，恢复
+        existing.isDeleted = 0;
+        return this.collectRepo.save(existing);
+      }
+
+      const collect = this.collectRepo.create({ userId, homestayId });
+      return this.collectRepo.save(collect);
+    } finally {
+      await this.lockService.release(lockHandle);
+    }
   }
 
   /**

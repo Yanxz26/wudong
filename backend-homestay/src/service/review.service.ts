@@ -3,6 +3,7 @@ import { InjectEntityModel } from '@midwayjs/typeorm';
 import { Repository } from 'typeorm';
 import { HomestayReviewEntity } from '../entity/homestay-review.entity';
 import { HomestayService } from './homestay.service';
+import { LockService } from './lock.service';
 
 /**
  * 民宿评价服务
@@ -14,6 +15,9 @@ export class ReviewService {
 
   @Inject()
   homestayService: HomestayService;
+
+  @Inject()
+  lockService: LockService;
 
   /**
    * 民宿评价分页列表
@@ -29,7 +33,7 @@ export class ReviewService {
   }
 
   /**
-   * 创建评价
+   * 创建评价（分布式锁防重复提交）
    */
   async create(userId: number, homestayId: number, data: {
     orderId: number;
@@ -37,27 +41,37 @@ export class ReviewService {
     content: string;
     images?: string[];
   }) {
-    // 检查是否已评价
-    const existing = await this.reviewRepo.findOne({
-      where: { userId, homestayId, orderId: data.orderId, isDeleted: 0 },
-    });
-    if (existing) throw new Error('该订单已评价过');
+    const lockKey = `review:create:${userId}:${data.orderId}`;
+    const lockHandle = await this.lockService.acquire(lockKey, 10000);
+    if (!lockHandle) {
+      throw new Error('操作太频繁，请稍后重试');
+    }
 
-    const review = this.reviewRepo.create({
-      userId,
-      homestayId,
-      orderId: data.orderId,
-      rating: data.rating,
-      content: data.content,
-      images: data.images || [],
-      status: 1,
-    });
-    const saved = await this.reviewRepo.save(review);
+    try {
+      // 锁内双检：检查是否已评价
+      const existing = await this.reviewRepo.findOne({
+        where: { userId, homestayId, orderId: data.orderId, isDeleted: 0 },
+      });
+      if (existing) throw new Error('该订单已评价过');
 
-    // 更新民宿评分
-    await this.homestayService.updateRating(homestayId);
+      const review = this.reviewRepo.create({
+        userId,
+        homestayId,
+        orderId: data.orderId,
+        rating: data.rating,
+        content: data.content,
+        images: data.images || [],
+        status: 1,
+      });
+      const saved = await this.reviewRepo.save(review);
 
-    return saved;
+      // 更新民宿评分
+      await this.homestayService.updateRating(homestayId);
+
+      return saved;
+    } finally {
+      await this.lockService.release(lockHandle);
+    }
   }
 
   /**

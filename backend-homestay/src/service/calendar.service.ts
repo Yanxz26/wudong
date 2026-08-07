@@ -4,6 +4,7 @@ import { Repository, In, Between, MoreThan } from 'typeorm';
 import { RoomCalendarEntity } from '../entity/room-calendar.entity';
 import { RoomTypeEntity } from '../entity/room-type.entity';
 import dayjs from 'dayjs';
+import { LockService } from './lock.service';
 
 /**
  * 房态日历服务 — 核心业务
@@ -16,6 +17,9 @@ export class CalendarService {
 
   @InjectEntityModel(RoomTypeEntity)
   roomTypeRepo: Repository<RoomTypeEntity>;
+
+  @Inject()
+  lockService: LockService;
 
   /**
    * 获取房型90天房态日历
@@ -195,37 +199,47 @@ export class CalendarService {
   }
 
   /**
-   * 商家 — 批量更新房态日历（价格/库存/状态）
+   * 商家 — 批量更新房态日历（价格/库存/状态），分布式锁防并发覆盖
    */
   async batchUpdate(
     homestayId: number,
     roomTypeId: number,
     updates: Array<{ date: string; price?: number; availableCount?: number; status?: number }>
   ) {
-    const results = [];
-    for (const update of updates) {
-      const existing = await this.calendarRepo.findOne({
-        where: { roomTypeId, date: update.date, isDeleted: 0 },
-      });
-
-      if (existing) {
-        if (update.price !== undefined) existing.price = update.price;
-        if (update.availableCount !== undefined) existing.availableCount = update.availableCount;
-        if (update.status !== undefined) existing.status = update.status;
-        results.push(await this.calendarRepo.save(existing));
-      } else {
-        const cal = this.calendarRepo.create({
-          homestayId,
-          roomTypeId,
-          date: update.date,
-          price: update.price || 0,
-          availableCount: update.availableCount || 0,
-          status: update.status || 1,
-        });
-        results.push(await this.calendarRepo.save(cal));
-      }
+    const lockKey = `calendar-batch:${roomTypeId}`;
+    const lockHandle = await this.lockService.acquire(lockKey, 15000);
+    if (!lockHandle) {
+      throw new Error('操作太频繁，请稍后重试');
     }
-    return results;
+
+    try {
+      const results = [];
+      for (const update of updates) {
+        const existing = await this.calendarRepo.findOne({
+          where: { roomTypeId, date: update.date, isDeleted: 0 },
+        });
+
+        if (existing) {
+          if (update.price !== undefined) existing.price = update.price;
+          if (update.availableCount !== undefined) existing.availableCount = update.availableCount;
+          if (update.status !== undefined) existing.status = update.status;
+          results.push(await this.calendarRepo.save(existing));
+        } else {
+          const cal = this.calendarRepo.create({
+            homestayId,
+            roomTypeId,
+            date: update.date,
+            price: update.price || 0,
+            availableCount: update.availableCount || 0,
+            status: update.status || 1,
+          });
+          results.push(await this.calendarRepo.save(cal));
+        }
+      }
+      return results;
+    } finally {
+      await this.lockService.release(lockHandle);
+    }
   }
 
   /**

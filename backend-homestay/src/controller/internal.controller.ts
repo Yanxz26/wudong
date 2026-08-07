@@ -2,6 +2,7 @@ import { Controller, Post, Get, Body, Param, Inject } from '@midwayjs/core';
 import { ApiTags, ApiOperation } from '@midwayjs/swagger';
 import { BookService } from '../service/book.service';
 import { HomestayService } from '../service/homestay.service';
+import { LockService } from '../service/lock.service';
 
 /**
  * 内部服务间回调接口
@@ -17,13 +18,24 @@ export class InternalController {
   @Inject()
   homestayService: HomestayService;
 
+  @Inject()
+  lockService: LockService;
+
   @Post('/order/callback')
-  @ApiOperation({ summary: '订单状态变更回调（支付成功/取消/退款）' })
+  @ApiOperation({ summary: '订单状态变更回调（支付成功/取消/退款），分布式锁防重复处理' })
   async orderCallback(@Body() body: {
     orderId: number;
     status: string;      // paid / cancelled / refunded
     bizDetail: any;
   }) {
+    // 基于订单ID的幂等锁，TTL=60秒，防止支付回调重复送达
+    const lockKey = `order-callback:${body.orderId}`;
+    const lockHandle = await this.lockService.acquire(lockKey, 60000);
+    if (!lockHandle) {
+      // 回调正在处理中，返回成功避免上游重试
+      return { code: 200, message: 'duplicate callback ignored', data: null };
+    }
+
     try {
       switch (body.status) {
         case 'paid':
@@ -39,6 +51,8 @@ export class InternalController {
       return { code: 200, message: 'success', data: null };
     } catch (err: any) {
       return { code: 500, message: err.message, data: null };
+    } finally {
+      await this.lockService.release(lockHandle);
     }
   }
 
